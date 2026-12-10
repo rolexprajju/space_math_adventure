@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d25">
+<title>Space Maths Adventure | Mission Academy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Space Maths Adventure home">🚀 SPACE MATHS <b>ADVENTURE</b></a>
+  <div class="top-actions"><span id="headerPlayer" class="player-chip" hidden></span><button id="soundBtn" class="icon-btn" type="button">🔊 Sound</button><button id="helpBtn" class="icon-btn" type="button">How to play</button><button id="logoutBtn" class="icon-btn" type="button" hidden>Log out</button></div>
+</header>
+<main class="app-shell">
+  <section id="authScreen" class="screen active">
+    <div class="auth-layout">
+      <div class="hero-copy"><p class="eyebrow">MISSION CONTROL · MATHS TRAINING ACADEMY</p><h1>Ready to explore<br><span>the Maths Galaxy?</span></h1><p class="intro">Train your brain, unlock new planets and become a legendary Maths Explorer. Your progress is saved on this device.</p>
+        <div class="feature-row compact"><article><span>🪐</span><div><strong>4 worlds</strong><small>Progressive missions</small></div></article><article><span>🏅</span><div><strong>Achievements</strong><small>Earn cosmic rewards</small></div></article></div>
+      </div>
+      <div class="auth-card">
+        <div class="tabs"><button id="loginTab" class="tab active" type="button">Sign in</button><button id="registerTab" class="tab" type="button">Create account</button></div>
+        <form id="authForm">
+          <label for="username">Astronaut name</label><input id="username" maxlength="18" autocomplete="username" placeholder="Enter your name" required>
+          <label for="password">Password</label><input id="password" type="password" minlength="4" autocomplete="current-password" placeholder="At least 4 characters" required>
+          <p id="authError" class="form-error" role="alert"></p>
+          <button id="authSubmit" class="primary-btn full" type="submit">🚀 Sign in and launch</button>
+        </form>
+        <p class="small-note">Demo account system: profiles are stored in this browser only. Do not use a real or reused password.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="dashboardScreen" class="screen">
+    <div class="dashboard-head"><div><p class="eyebrow">COMMANDER DASHBOARD</p><h1>Welcome back, <span id="dashName">Astronaut</span>!</h1><p class="intro">Your next discovery is only one mission away.</p></div><div class="rank-orb">🌟<small id="rankLabel">CADET</small></div></div>
+    <div class="stats-grid">
+      <div class="stat-card"><small>⭐ TOTAL XP</small><strong id="totalXp">0</strong></div><div class="stat-card"><small>🚀 MISSIONS</small><strong id="missionsDone">0</strong></div><div class="stat-card"><small>🎯 ACCURACY</small><strong id="overallAccuracy">0%</strong></div><div class="stat-card"><small>🔥 BEST STREAK</small><strong id="overallStreak">0</strong></div>
+    </div>
+    <div class="section-heading"><div><p class="eyebrow">CHOOSE YOUR DESTINATION</p><h2>Galaxy map</h2></div><p class="muted">Complete a world to unlock the next one.</p></div>
+    <div id="worldGrid" class="world-grid"></div>
+    <div class="dashboard-bottom">
+      <section class="panel"><p class="eyebrow">YOUR LEARNING JOURNEY</p><h2>Progress overview</h2><div class="overall-track"><div id="overallBar"></div></div><p id="progressSummary" class="muted">0 of 4 worlds completed</p></section>
+      <section class="panel"><p class="eyebrow">TROPHY CABINET</p><h2>Achievements</h2><div id="achievementList" class="achievement-list"></div></section>
+    </div>
+    <section class="panel history-panel"><p class="eyebrow">RECENT FLIGHT LOGS</p><h2>Mission history</h2><div id="historyList" class="history-list"></div></section>
+  </section>
+
+  <section id="gameScreen" class="screen">
+    <div class="game-heading"><div><p class="eyebrow" id="missionLabel">MISSION 01</p><h2 id="welcomeText">Welcome, Astronaut!</h2></div><button id="quitBtn" class="secondary-btn" type="button">✕ End mission</button></div>
+    <div class="stats-grid">
+      <div class="stat-card"><small>⭐ SCORE</small><strong id="scoreValue">0</strong></div><div class="stat-card"><small>⏱ TIME LEFT</small><strong id="timeValue">90s</strong></div><div class="stat-card"><small>❤️ LIVES</small><strong id="livesValue">3</strong></div><div class="stat-card"><small>🔥 STREAK</small><strong id="streakValue">0</strong></div>
+    </div>
+    <div class="progress-wrap"><div class="progress-label"><span>World exploration</span><span id="progressText">0 / 10</span></div><div class="progress-track"><div id="progressBar"></div></div></div>
+    <div class="game-layout">
+      <aside class="planet-card"><div class="planet-scene"><div class="planet-large"></div><span class="planet-moon">🌙</span><span class="scene-star s1">✦</span><span class="scene-star s2">✧</span></div><h3 id="planetName">Planet Nova</h3><p id="planetDesc">A new world awaits.</p><div class="mission-badge" id="worldTopic">NUMBER SENSE</div></aside>
+      <section class="question-card"><div class="question-top"><span id="topicTag">NUMBER SENSE</span><span id="questionCount">QUESTION 1</span></div><p class="question-instruction">Solve this challenge to fuel your spaceship:</p><div id="questionText" class="question-text">12 × 8 = ?</div>
+        <form id="answerForm" class="answer-area"><input id="answerInput" type="text" inputmode="decimal" autocomplete="off" placeholder="Type your answer" required><button id="submitBtn" class="primary-btn" type="submit">Submit answer ↗</button></form>
+        <div class="question-actions"><button id="hintBtn" class="text-btn" type="button">💡 Use a hint (−3 XP)</button><span id="hintText"></span></div><div id="feedback" class="feedback" aria-live="polite">Choose your answer and launch!</div>
+      </section>
+    </div>
+  </section>
+
+  <section id="resultScreen" class="screen result-screen">
+    <div class="result-emoji" id="resultEmoji">🏆</div><p class="eyebrow">MISSION REPORT</p><h1 id="resultTitle">Galaxy explored!</h1><p id="resultMessage">Great work, astronaut.</p>
+    <div class="result-stats"><div><small>MISSION XP</small><strong id="finalScore">0</strong></div><div><small>ACCURACY</small><strong id="finalAccuracy">0%</strong></div><div><small>BEST STREAK</small><strong id="finalStreak">0</strong></div></div>
+    <p id="unlockMessage" class="record-message"></p><div class="result-actions"><button id="continueBtn" class="primary-btn" type="button">Back to galaxy map</button><button id="retryBtn" class="secondary-btn" type="button">↻ Replay world</button></div>
+  </section>
+</main>
+<div id="helpModal" class="modal"><div class="modal-card"><button id="closeHelp" class="modal-close" type="button">✕</button><p class="eyebrow">MISSION BRIEFING</p><h2>How to play</h2><ol><li>Create an astronaut profile or sign in on this device.</li><li>Choose the first unlocked world on your galaxy map.</li><li>Answer 10 questions before the timer reaches zero.</li><li>Correct answers earn XP; streaks add bonus XP.</li><li>Wrong answers cost one life. You have three lives.</li><li>Use one hint per question for a small XP cost.</li><li>Complete a world to unlock the next destination.</li></ol><p class="modal-note">Your profile and progress are saved in this browser. Clearing browser data or switching devices will not transfer the profile.</p><button id="closeHelpBottom" class="primary-btn full" type="button">Got it!</button></div></div>
+<footer>SPACE MATHS ADVENTURE <span>·</span> Learn, calculate, explore.</footer>
+<script src="script.js"></script>
+</body></html>
